@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión K4 | Panel administrativo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="loginScreen" class="login-container">
+    <div class="login-card">
+        <h1>GESTIÓN <span>K4</span></h1>
+        <p>Inicia sesión para ingresar al sistema</p>
+
+        <form id="formLogin">
+            <input id="username" type="text"
+                   placeholder="Usuario" required autocomplete="username">
+
+            <input id="password" type="password"
+                   placeholder="Contraseña" required autocomplete="current-password">
+
+            <button type="submit" id="btnLogin">Ingresar</button>
+        </form>
+
+        <p id="mensajeLogin"></p>
+    </div>
+</section>
+
+<!-- APLICACIÓN -->
+<div id="appLayout" class="app-layout">
+
+    <aside class="sidebar">
+        <h2>GESTIÓN <span>K4</span></h2>
+        <p class="menu-title">MENÚ PRINCIPAL</p>
+        <button onclick="mostrarSeccion('inicio')">⌂ Inicio</button>
+        <button onclick="mostrarSeccion('productos')">▣ Productos</button>
+        <button onclick="mostrarSeccion('ventas')">▤ Ventas</button>
+        <button onclick="mostrarSeccion('detalles')">▦ Detalles</button>
+        <div class="sidebar-footer">Sistema administrativo<br>Campus K4 · 2026</div>
+    </aside>
+
+    <main class="contenido">
+        <header class="topbar">
+            <div>
+                <h1>Panel de administración</h1>
+                <p>Control de productos y ventas</p>
+            </div>
+            <div class="acciones-topbar">
+                <span class="estado">● Sistema conectado</span>
+                <button id="btnLogout" class="btn-logout">Cerrar sesión</button>
+            </div>
+        </header>
+
+        <section id="inicio" class="seccion">
+            <h2>Resumen general</h2>
+
+            <div class="indicadores">
+                <article class="tarjeta">
+                    <span>Productos registrados</span>
+                    <strong id="totalProductos">0</strong>
+                    <small>Inventario</small>
+                </article>
+
+                <article class="tarjeta">
+                    <span>Ventas registradas</span>
+                    <strong id="totalVentas">0</strong>
+                    <small>Operaciones</small>
+                </article>
+
+                <article class="tarjeta">
+                    <span>Detalles registrados</span>
+                    <strong id="totalDetalles">0</strong>
+                    <small>Movimientos</small>
+                </article>
+            </div>
+
+            <div class="bienvenida">
+                <h2>Bienvenido al sistema K4</h2>
+                <p>Administra productos, registra ventas y consulta sus detalles desde un solo lugar.</p>
+            </div>
+        </section>
+
+        <section id="productos" class="seccion oculto">
+            <h2>Gestión de productos</h2>
+
+            <form id="formProducto">
+                <input id="nombre" placeholder="Nombre del producto" required>
+                <input id="marca" placeholder="Marca" required>
+                <input id="precioCompra" type="number" step="0.01" placeholder="Precio compra" required>
+                <input id="precioVenta" type="number" step="0.01" placeholder="Precio venta" required>
+                <input id="stock" type="number" placeholder="Stock" required>
+                <button type="submit">Registrar producto</button>
+            </form>
+
+            <input class="buscador" id="buscarProducto" placeholder="Buscar por nombre o marca...">
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th><th>Nombre</th><th>Marca</th>
+                        <th>Compra</th><th>Venta</th><th>Stock</th>
+                        <th>Acciones</th>
+                    </tr>
+                    </thead>
+                    <tbody id="tablaProductos"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="ventas" class="seccion oculto">
+            <h2>Gestión de ventas</h2>
+
+            <form id="formVenta">
+                <input id="total" type="number" step="0.01" placeholder="Total" required>
+                <input id="cliente" type="number" placeholder="ID del cliente" required>
+                <input id="vueltos" type="number" step="0.01" placeholder="Vueltos" required>
+                <button type="submit">Registrar venta</button>
+            </form>
+
+            <input class="buscador" id="buscarVenta" placeholder="Buscar por ID o cliente...">
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th><th>Total</th><th>Cliente</th>
+                        <th>Vueltos</th><th>Acciones</th>
+                    </tr>
+                    </thead>
+                    <tbody id="tablaVentas"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="detalles" class="seccion oculto">
+            <h2>Detalles de venta</h2>
+
+            <form id="formDetalle">
+                <input id="cantidad" type="number" placeholder="Cantidad" required>
+                <input id="subtotal" type="number" step="0.01" placeholder="Subtotal" required>
+                <input id="productoId" type="number" placeholder="ID del producto" required>
+                <input id="ventaId" type="number" placeholder="ID de la venta" required>
+                <button type="submit">Registrar detalle</button>
+            </form>
+
+            <input class="buscador" id="buscarDetalle" placeholder="Buscar por ID de producto o venta...">
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th><th>Cantidad</th><th>Subtotal</th>
+                        <th>Producto</th><th>Venta</th><th>Acciones</th>
+                    </tr>
+                    </thead>
+                    <tbody id="tablaDetalles"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <p id="mensaje"></p>
+    </main>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
